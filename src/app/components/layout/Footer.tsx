@@ -78,6 +78,7 @@ export function Footer() {
           <div className="flex gap-6">
             <Link to="/privacy" className="text-xs text-charcoal-500 hover:text-copper-600">Privacy Policy</Link>
             <Link to="/terms" className="text-xs text-charcoal-500 hover:text-copper-600">Terms of Service</Link>
+            <Link to="/child-safety" className="text-xs text-charcoal-500 hover:text-copper-600">Child Safety</Link>
           </div>
         </div>
       </div>

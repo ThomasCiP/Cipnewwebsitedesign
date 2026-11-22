@@ -12,6 +12,7 @@ import Donate from "./pages/Donate";
 import Support from "./pages/Support";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import ChildSafety from "./pages/ChildSafety";
 import NotFound from "./pages/NotFound";
 
 export const router = createBrowserRouter([
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
       { path: "support", Component: Support },
       { path: "privacy", Component: Privacy },
       { path: "terms", Component: Terms },
+      { path: "child-safety", Component: ChildSafety },
       // Unknown paths render a real not-found page. This used to render Home,
       // which meant every mistyped URL returned 200 with the homepage on it —
       // invisible to users following a bad link, and duplicate content to Google.

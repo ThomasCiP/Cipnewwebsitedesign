@@ -138,6 +138,13 @@ const ROUTES = [
     description:
       'The terms on which you use the CiP Network — eligibility, account responsibilities, how we expect members to behave, content ownership and moderation.',
   },
+  {
+    path: '/child-safety',
+    out: 'child-safety/index.html',
+    title: 'Child Safety Standards | Christians in Politics Australia',
+    description:
+      'The CiP Network standards against child sexual abuse and exploitation: what is prohibited, how to report a concern, and what we do when we receive a report.',
+  },
   // Any path the router doesn't recognise renders NotFound, so this writes the
   // 404 page Vercel serves (with a real 404 status) for unmatched URLs.
   {
