@@ -66,7 +66,7 @@ const ROUTES = [
     out: 'index.html',
     title: 'Christians in Politics Australia | Faith in Public Life',
     description:
-      'Engaging relationally in public life: a non-partisan network encouraging Christians to love their neighbours through faithful presence. Pick the support you need, come to an event or get the CiP Network app.',
+      'Engaging relationally in public life: a non-partisan network encouraging Christians to love their neighbours through faithful presence. Pick the support you need, come to an event or get the Christians in Politics app.',
   },
   {
     path: '/get-involved',
@@ -96,7 +96,7 @@ const ROUTES = [
     out: 'events/index.html',
     title: 'Events | Christians in Politics Australia',
     description:
-      'Talks, breakfasts and campus nights where Christians in public life meet, learn and encourage one another. Find upcoming events in the CiP Network app.',
+      'Talks, breakfasts and campus nights where Christians in public life meet, learn and encourage one another. Find upcoming events in the Christians in Politics app.',
   },
   {
     path: '/resources',
@@ -124,7 +124,7 @@ const ROUTES = [
     out: 'support/index.html',
     title: 'App Help | Christians in Politics Australia',
     description:
-      'Help with the CiP Network app and member portal — signing in, confirmation emails, resetting your password, deleting your account, reporting content and privacy settings.',
+      'Help with the Christians in Politics app and member portal — signing in, confirmation emails, resetting your password, deleting your account, reporting content and privacy settings.',
   },
   {
     path: '/privacy',

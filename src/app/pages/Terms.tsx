@@ -7,7 +7,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms of Service"
-      intro="The terms on which you use the CiP Network — our member portal and mobile apps."
+      intro="The terms on which you use the CiP Network — our member portal and the Christians in Politics mobile apps."
       updated="27 July 2026"
     >
       <H2>Agreement</H2>

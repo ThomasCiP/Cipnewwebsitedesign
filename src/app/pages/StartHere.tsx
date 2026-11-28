@@ -50,7 +50,7 @@ export default function StartHere() {
           <div className="sec-head">
             <p className="eyebrow">Support from the CiP team</p>
             <h2 id="support-title">Pick the support you need.</h2>
-            <p>Choose what fits and ask for it in the CiP Network app. Your request goes to the CiP team, not to the public feed, and a real person replies.</p>
+            <p>Choose what fits and ask for it in the Christians in Politics app. Your request goes to the CiP team, not to the public feed, and a real person replies.</p>
           </div>
           <div className="paths">
             {SUPPORT_PATHWAYS.map((s) => (
@@ -58,7 +58,7 @@ export default function StartHere() {
                 <span className="ico" aria-hidden="true"><Icon name={s.icon} /></span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                <span className="step">Ask in CiP Network <span aria-hidden="true">→</span><span className="sr-only"> (opens the member network)</span></span>
+                <span className="step">Ask in the app <span aria-hidden="true">→</span><span className="sr-only"> (opens the member network)</span></span>
               </a>
             ))}
             <Link className="path path-more" to="/contact">
@@ -70,7 +70,7 @@ export default function StartHere() {
           <div className="callout" style={{ marginTop: 32 }}>
             <img src="/img/app-icon.png" alt="" width={56} height={56} />
             <div>
-              <b>Requests are made in the CiP Network app.</b>
+              <b>Requests are made in the Christians in Politics app.</b>
               <span>
                 Membership is free and open to Christians who affirm the Nicene Creed. In the app, open <b style={{ display: "inline", fontSize: "inherit" }}>Support</b> and choose what you need.{" "}
                 <a href={PORTAL_URL} target="_blank" rel="noopener" style={{ color: "#fff" }}>Or use the web app</a>.

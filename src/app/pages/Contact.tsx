@@ -58,7 +58,7 @@ export default function Contact() {
                   <select id="cf-topic" name="topic" defaultValue="General enquiry">
                     <option>General enquiry</option>
                     <option>Getting involved</option>
-                    <option>The CiP Network app</option>
+                    <option>The Christians in Politics app</option>
                     <option>Media</option>
                     <option>Something else</option>
                   </select>

@@ -19,7 +19,8 @@ export default function Privacy() {
       </P>
       <P>
         It applies to the CiP Network — our member web portal at network.christiansinpolitics.com and
-        the CiP Network mobile apps for iOS and Android — and to this website.
+        the Christians in Politics mobile apps for iOS and Android (listed on Google Play as CiP
+        Network) — and to this website.
       </P>
       <P>
         We handle personal information in accordance with the <em>Privacy Act 1988</em> (Cth) and the

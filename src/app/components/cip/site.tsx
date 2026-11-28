@@ -93,7 +93,7 @@ export function AndroidNote({ className }: { className?: string }) {
     <p className={className}>
       On Android?{" "}
       <a href={PORTAL_URL} target="_blank" rel="noopener">
-        Use the CiP Network web app.
+        Use the web app.
       </a>
     </p>
   );

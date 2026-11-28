@@ -72,7 +72,7 @@ const topics: Topic[] = [
     body: (
       <>
         <p>
-          The CiP Network app for iPhone and Android is the same network you use in your browser —
+          The Christians in Politics app for iPhone and Android is the same member network you use in your browser —
           your account, connections and groups carry across. Sign in with the credentials you
           already use.
         </p>
@@ -140,7 +140,7 @@ export default function Support() {
         <section className="page-hero">
           <div className="wrap">
             <h1>App help</h1>
-            <p className="sub">Help with the CiP Network apps and web portal. If you can't find your answer here, email us and a real person will reply.</p>
+            <p className="sub">Help with the Christians in Politics app and web portal. If you can't find your answer here, email us and a real person will reply.</p>
             <p>
               <a className="btn btn-ghost-light" href={`mailto:${SUPPORT_EMAIL}`}>
                 <Mail className="h-5 w-5" />
@@ -209,7 +209,7 @@ export default function Support() {
 
           <p className="mt-10 text-sm text-charcoal-500">
             Christians in Politics Australia Ltd (ABN 93 697 747 630) is a charity registered with
-            the ACNC. The CiP Network is free to members.
+            the ACNC. The app and the member network are free to members.
           </p>
         </div>
       </div>

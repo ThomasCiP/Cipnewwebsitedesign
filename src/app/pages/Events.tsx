@@ -76,7 +76,7 @@ export default function Events() {
           <div className="callout">
             <img src="/img/app-icon.png" alt="" width={56} height={56} />
             <div>
-              <b>Upcoming CiP events are listed in the CiP Network app.</b>
+              <b>Upcoming CiP events are listed in the Christians in Politics app.</b>
               <span>
                 Register in a tap, add events to your calendar and see who else is going. On Android or a computer,{" "}
                 <a href={PORTAL_URL} target="_blank" rel="noopener" style={{ color: "#fff" }}>use the web app</a>.

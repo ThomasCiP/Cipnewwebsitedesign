@@ -90,7 +90,7 @@ export default function Home() {
           <div className="sec-head">
             <p className="eyebrow">Get involved</p>
             <h2 id="support-title">Pick the support you need.</h2>
-            <p>Wherever you are starting from, the CiP team will help you take your next step. Choose what fits and ask for it in the CiP Network app. A real person replies.</p>
+            <p>Wherever you are starting from, the CiP team will help you take your next step. Choose what fits and ask for it in the Christians in Politics app. A real person replies.</p>
           </div>
           <div className="paths">
             {SUPPORT_PATHWAYS.map((s) => (
@@ -107,7 +107,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="paths-foot">
-            <a className="btn btn-primary" href={PORTAL_URL} target="_blank" rel="noopener">Ask for support in CiP Network</a>
+            <a className="btn btn-primary" href={PORTAL_URL} target="_blank" rel="noopener">Ask for support in the app</a>
             <span>Membership is free. Requests go to the CiP team, never to the public feed.</span>
           </div>
         </div>
@@ -118,10 +118,10 @@ export default function Home() {
           <div className="app-top">
             <div className="app-title">
               <img className="app-icon" src="/img/app-icon.png" alt="" width={56} height={56} />
-              <p className="eyebrow">The CiP Network app</p>
+              <p className="eyebrow">The Christians in Politics app</p>
             </div>
             <h2 id="app-title">A community, not a comment section.</h2>
-            <p className="lead">CiP Network is the private member network of Christians in Politics. Connect with members, message one to one or in group chats, join groups for your context, register for events, find jobs in public life and ask the CiP team for support with your next step.</p>
+            <p className="lead">The Christians in Politics app is our private member network. Connect with members, message one to one or in group chats, join groups for your context, register for events, find jobs in public life and ask the CiP team for support with your next step.</p>
             <div className="app-meta">
               <span><Icon name="star" />Free</span>
               <span><Icon name="lock" />You control what your profile shares</span>
@@ -139,7 +139,7 @@ export default function Home() {
               <li key={s.src}><img src={s.src} alt={s.alt} width={600} height={1304} loading="lazy" /></li>
             ))}
           </ul>
-          <p className="shots-note">CiP Network on iPhone, shown with sample members.<span className="swipe-hint"> Swipe to see all four.</span></p>
+          <p className="shots-note">The Christians in Politics app on iPhone, shown with sample members.<span className="swipe-hint"> Swipe to see all four.</span></p>
         </div>
       </section>
 

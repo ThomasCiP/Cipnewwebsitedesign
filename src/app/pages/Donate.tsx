@@ -5,7 +5,7 @@ const SUPPORTS = [
   "Events at churches, campuses and in the community",
   "Resources that help Christians understand and take part in public life",
   "Introductions and personal support for members taking a next step",
-  "The CiP Network app, kept free and free of advertising",
+  "The Christians in Politics app, kept free and free of advertising",
 ];
 
 // Online giving is not set up yet, so this page says how to give by getting in touch. (The earlier

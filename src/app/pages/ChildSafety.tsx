@@ -12,8 +12,10 @@ export default function ChildSafety() {
     >
       <H2>Who this applies to</H2>
       <P>
-        These standards apply to the <strong>CiP Network</strong>: the CiP Network apps for iPhone
-        and Android and the member web portal at network.christiansinpolitics.com. The CiP Network
+        These standards apply to the <strong>CiP Network</strong>, the member network of Christians
+        in Politics: the app for iPhone and Android (listed on the App Store as Christians in
+        Politics and on Google Play as CiP Network) and the member web portal at
+        network.christiansinpolitics.com. The CiP Network
         is operated by <strong>Christians in Politics Australia Ltd</strong> (ABN{" "}
         <strong>93 697 747 630</strong>), a charity registered with the Australian Charities and
         Not-for-profits Commission.
