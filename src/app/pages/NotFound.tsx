@@ -21,10 +21,10 @@ export default function NotFound() {
               Back to home
             </Link>
             <Link
-              to="/start-here"
+              to="/get-involved"
               className="rounded-lg bg-white px-5 py-3 font-semibold text-charcoal-900 ring-1 ring-charcoal-300 hover:bg-charcoal-50 transition-colors"
             >
-              Start here
+              Get involved
             </Link>
           </div>
 

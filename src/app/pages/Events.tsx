@@ -14,7 +14,7 @@ const UPCOMING_EVENTS = [
     time: "5pm – 8pm AEDT",
     venue: "Neutral Bay Bowling Club, 3 Westleigh St, Neutral Bay NSW",
     summary:
-      "A relaxed evening to unofficially launch Christians in Politics and watch the Victorian state election results come in together. Grazing platters and pizzas provided, bar open for drinks at your own cost, barefoot bowls on offer and kids welcome. Kingdom before party.",
+      "A relaxed evening to unofficially launch Christians in Politics and watch the Victorian state election results come in together. Grazing platters and pizzas provided, bar open for drinks at your own cost, barefoot bowls on offer and kids welcome.",
     tickets: "https://events.humanitix.com/christians-in-politics-launch-and-vic-state-election-watching-party",
   },
 ];
@@ -26,13 +26,6 @@ const RECENT_EVENTS = [
     imageLabel: "Faith in Action event poster",
     icon: "pin",
     meta: "Menai Anglican Church, NSW · Thursday 8 October 2026",
-  },
-  {
-    title: "God, Government and the Gospel",
-    image: "/img/talk-small.jpg",
-    imageLabel: "A speaker addressing a full church hall",
-    icon: "users",
-    meta: "With Freedom for Faith",
   },
 ];
 

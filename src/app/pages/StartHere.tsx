@@ -1,81 +1,113 @@
 import { Link } from "react-router";
-import { UserPlus, Users, Heart, Church } from "lucide-react";
+import { Icon } from "../components/cip/Sprite";
+import { AndroidNote, AppStoreBadge, PORTAL_URL, SUPPORT_PATHWAYS } from "../components/cip/site";
 
-const pathways = [
+// "Get involved": where someone is starting from, and the support CiP offers for a next step.
+const STARTING_POINTS = [
   {
-    title: "Invite CiP to my church",
-    description: "Host a session to encourage your congregation to be salt and light.",
-    icon: Church,
-    to: "/contact",
-    color: "bg-copper-50 text-copper-700",
+    icon: "book",
+    title: "I’m new to all this",
+    text: "Start with how Parliament, parties and elections work, in plain language.",
+    to: "/resources",
+    go: "Browse the guides",
   },
   {
-    title: "I'm new — how do I start?",
-    description: "Learn the basics of political engagement and why it matters for Christians.",
-    icon: UserPlus,
+    icon: "flag",
+    title: "I’d like to join a party",
+    text: "Find the official joining pages for the parties, and their youth wings.",
     to: "/join",
-    color: "bg-copper-100 text-copper-700",
+    go: "See the parties",
   },
   {
-    title: "I'm in a party already",
-    description: "Connect with other Christians in your party and find encouragement.",
-    icon: Users,
-    to: "/partners",
-    color: "bg-charcoal-100 text-charcoal-700",
-  },
-  {
-    title: "I want to meet other christians engaged in politics",
-    description: "Find ways to volunteer, pray, and support those running for office.",
-    icon: Heart,
+    icon: "cal",
+    title: "I want to meet others",
+    text: "Come to a talk, a breakfast or a campus night and meet Christians in public life.",
     to: "/events",
-    color: "bg-gold-100 text-gold-700",
+    go: "See events",
+  },
+  {
+    icon: "church",
+    title: "I’d like CiP at my church",
+    text: "We bring a speaker, an honest Q&A and clear next steps, at no cost.",
+    to: "/#host",
+    go: "Invite CiP",
   },
 ];
 
 export default function StartHere() {
   return (
-    <div className="bg-charcoal-50 min-h-screen py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl">
-            Where are you on your journey?
-          </h1>
-          <p className="mt-4 text-lg leading-8 text-charcoal-600">
-            Select the option that best describes you to find the most relevant next steps.
-          </p>
+    <div className="cip">
+      <section className="page-hero">
+        <div className="bg" style={{ backgroundImage: "url('/img/talk-wide.jpg')", backgroundPosition: "center 30%" }} />
+        <div className="wrap">
+          <h1>Get involved</h1>
+          <p className="sub">Decisions are made by those who show up. Wherever you are starting from, here is a next step, and someone to take it with.</p>
         </div>
+      </section>
 
-        <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-6 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
-          {pathways.map((path) => (
-            <Link
-              key={path.title}
-              to={path.to}
-              className="flex flex-col gap-y-4 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-charcoal-200 transition-all hover:shadow-md hover:ring-copper-500"
-            >
-              <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${path.color}`}>
-                <path.icon className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <div className="flex flex-col gap-y-2">
-                <h3 className="text-xl font-semibold leading-7 text-charcoal-900">
-                  {path.title}
-                </h3>
-                <p className="text-base leading-7 text-charcoal-600">
-                  {path.description}
-                </p>
-              </div>
-              <div className="mt-auto pt-4 text-sm font-semibold leading-6 text-copper-600">
-                Continue <span aria-hidden="true">&rarr;</span>
-              </div>
+      <section className="band support-band" id="support" aria-labelledby="support-title" style={{ borderTop: 0 }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <p className="eyebrow">Support from the CiP team</p>
+            <h2 id="support-title">Pick the support you need.</h2>
+            <p>Choose what fits and ask for it in the CiP Network app. Your request goes to the CiP team, not to the public feed, and a real person replies.</p>
+          </div>
+          <div className="paths">
+            {SUPPORT_PATHWAYS.map((s) => (
+              <a className="path" key={s.title} href={PORTAL_URL} target="_blank" rel="noopener">
+                <span className="ico" aria-hidden="true"><Icon name={s.icon} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <span className="step">Ask in CiP Network <span aria-hidden="true">→</span><span className="sr-only"> (opens the member network)</span></span>
+              </a>
+            ))}
+            <Link className="path path-more" to="/contact">
+              <span className="ico" aria-hidden="true"><Icon name="mail" /></span>
+              <h3>Something else?</h3>
+              <p>If none of these fits, tell us what you’re looking for and we’ll do our best to help.</p>
             </Link>
-          ))}
+          </div>
+          <div className="callout" style={{ marginTop: 32 }}>
+            <img src="/img/app-icon.png" alt="" width={56} height={56} />
+            <div>
+              <b>Requests are made in the CiP Network app.</b>
+              <span>
+                Membership is free and open to Christians who affirm the Nicene Creed. In the app, open <b style={{ display: "inline", fontSize: "inherit" }}>Support</b> and choose what you need.{" "}
+                <a href={PORTAL_URL} target="_blank" rel="noopener" style={{ color: "#fff" }}>Or use the web app</a>.
+              </span>
+            </div>
+            <AppStoreBadge onDark />
+          </div>
         </div>
-        
-        <div className="mt-16 text-center">
-            <p className="text-charcoal-500">
-                Not sure? <Link to="/about" className="text-copper-600 hover:underline">Read about our vision</Link> first.
-            </p>
+      </section>
+
+      <section className="band" aria-labelledby="start-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <p className="eyebrow">Other ways in</p>
+            <h2 id="start-title">Where are you starting from?</h2>
+          </div>
+          <div className="paths" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+            {STARTING_POINTS.map((s) => {
+              const inner = (
+                <>
+                  <span className="ico" aria-hidden="true"><Icon name={s.icon} /></span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <span className="step">{s.go} <span aria-hidden="true">→</span></span>
+                </>
+              );
+              return s.to.startsWith("/#")
+                ? <a className="path" key={s.title} href={s.to}>{inner}</a>
+                : <Link className="path" key={s.title} to={s.to}>{inner}</Link>;
+            })}
+          </div>
+          <p className="values-more">
+            Not sure yet? <Link className="textlink" to="/about">Read our vision and mission <span aria-hidden="true">→</span></Link>
+          </p>
+          <AndroidNote className="host-note" />
         </div>
-      </div>
+      </section>
     </div>
   );
 }

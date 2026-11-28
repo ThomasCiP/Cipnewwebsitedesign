@@ -10,21 +10,61 @@ export const CONTACT_EMAIL = "contact@christiansinpolitics.com";
 // Christians in Politics Australia Ltd's entry on the ACNC Charity Register.
 export const ACNC_REGISTER_URL = "https://www.acnc.gov.au/charity/charities?search=93697747630";
 
-// Freedom for Faith's site icon, loaded from their website. If it ever fails to
-// load, the "FfF" text badge is shown instead.
-const FFF_ICON_URL = "https://freedomforfaith.org.au/wp-content/uploads/2020/11/cropped-favicon-270x270.png";
+// CiP's vision, mission and values, in the words agreed in November 2026. Pages quote these rather than
+// rewording them, so the site says one thing everywhere.
+export const VISION =
+  "To see a society blessed by the overflow of Christ’s love as Christians are present in public life.";
+export const MISSION =
+  "To encourage Christians to engage relationally in the political process, loving their neighbours through faithful presence in public life.";
+export const TAGLINE = MISSION;
 
-export function FfFMark({ small = false }: { small?: boolean }) {
-  const [failed, setFailed] = useState(false);
-  const cls = small ? "ff sm" : "ff";
-  if (failed) {
-    return <span className={cls} aria-hidden="true">FfF</span>;
-  }
-  return <img className={cls} src={FFF_ICON_URL} alt="" aria-hidden="true" onError={() => setFailed(true)} />;
-}
+export const VALUES = [
+  {
+    icon: "light",
+    name: "Faithful, Not Fearful",
+    text: "We are not driven by anxiety about cultural change or political outcomes, but by confidence in the reign of Christ.",
+  },
+  {
+    icon: "chat",
+    name: "Celebrating Disagreement",
+    text: "United in key Christian principles and uncompromising on truth, we celebrate differences in policy and party as those principles are worked out in practice.",
+  },
+  {
+    icon: "users",
+    name: "Relational",
+    text: "We prioritise presence and relationships, because real change happens through people and decisions are made by those who turn up.",
+  },
+] as const;
 
-export const TAGLINE =
-  "Inviting Christians into the public square, and bringing them together to encourage one another, so that Christ is known in every corner of public life.";
+// The support CiP offers a member who wants to take a next step. The same five, in the same words, as in the
+// CiP Network apps, where a request is actually made.
+export const SUPPORT_PATHWAYS = [
+  {
+    icon: "flag",
+    title: "Pick a political party",
+    text: "We’ll help you explore the major parties, understand how each one works, and discern which best fits your convictions.",
+  },
+  {
+    icon: "pin",
+    title: "Connect to a local branch",
+    text: "Be introduced to members of a party branch near you, so you can go to a meeting and see how it works.",
+  },
+  {
+    icon: "brief",
+    title: "Work or volunteer in politics",
+    text: "Interested in working for a politician or a Christian political group, or in giving your time as a volunteer? Tell us what you’re looking for and we’ll point you to people and openings.",
+  },
+  {
+    icon: "users",
+    title: "Stand for local council",
+    text: "We’ll connect you with someone who has run for council, and walk you through the steps, timing and costs involved.",
+  },
+  {
+    icon: "star",
+    title: "Explore pre-selection",
+    text: "If you’re considering pre-selection at state or federal level, our team can talk you through what’s involved and connect you with someone who’s done it.",
+  },
+] as const;
 
 export function AppStoreBadge({ onDark = false }: { onDark?: boolean }) {
   return (
@@ -51,10 +91,11 @@ export function AndroidNote({ className }: { className?: string }) {
 function NavItems() {
   return (
     <>
+      <NavLink to="/get-involved">Get involved</NavLink>
       <NavLink to="/events">Events</NavLink>
       <a href="/#host">Host an event</a>
       <NavLink to="/resources">Resources</NavLink>
-      <a href="/#about">About</a>
+      <NavLink to="/about">About</NavLink>
     </>
   );
 }
@@ -141,18 +182,19 @@ export function SiteFooter() {
           <div>
             <h2>Get involved</h2>
             <ul>
-              <li><a href="/#app">The app</a></li>
+              <li><Link to="/get-involved">Pick the support you need</Link></li>
+              <li><Link to="/join">Join a party</Link></li>
               <li><Link to="/events">Events</Link></li>
               <li><a href="/#host">Host an event</a></li>
-              <li><Link to="/resources">Resources</Link></li>
+              <li><a href="/#app">The app</a></li>
             </ul>
           </div>
           <div>
             <h2>About CiP</h2>
             <ul>
-              <li><a href="/#about">Who we are</a></li>
-              <li><a href="/#partners">Partner organisations</a></li>
-              <li><a href={`mailto:${CONTACT_EMAIL}`}>Contact us</a></li>
+              <li><Link to="/about">Vision, mission and values</Link></li>
+              <li><Link to="/resources">Resources</Link></li>
+              <li><Link to="/contact">Contact us</Link></li>
               <li><a href={PORTAL_URL} target="_blank" rel="noopener">Log in</a></li>
             </ul>
           </div>
@@ -184,7 +226,9 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Legal">
             <Link to="/privacy">Privacy Policy</Link>
-            <Link to="/support">Support</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/child-safety">Child safety</Link>
+            <Link to="/support">App help</Link>
           </nav>
         </div>
       </footer>

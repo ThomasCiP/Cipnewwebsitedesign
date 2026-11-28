@@ -118,6 +118,10 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Brand type: the same pair as the page design in cip.css and the CiP Network apps. */
+  --font-sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
   /* Brand Palette */
   --color-copper-50: #fbf6f4;
   --color-copper-100: #f6ebe6;
@@ -216,3 +220,6 @@
     line-height: 1.5;
   }
 }
+
+/* Pages still written with utility classes (app help, legal) take the brand type too. */
+h1, h2, h3, h4 { font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.01em; }

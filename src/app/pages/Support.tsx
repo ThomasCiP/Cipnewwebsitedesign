@@ -136,23 +136,19 @@ export default function Support() {
   return (
     <div className="bg-white">
       {/* Hero */}
-      <div className="relative isolate overflow-hidden bg-charcoal-900 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl lg:mx-0">
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">Support</h1>
-            <p className="mt-6 text-lg leading-8 text-charcoal-200">
-              Help with the CiP Network — the member app and web portal. If you can't find your
-              answer here, email us and a real person will reply.
+      <div className="cip">
+        <section className="page-hero">
+          <div className="wrap">
+            <h1>App help</h1>
+            <p className="sub">Help with the CiP Network apps and web portal. If you can't find your answer here, email us and a real person will reply.</p>
+            <p>
+              <a className="btn btn-ghost-light" href={`mailto:${SUPPORT_EMAIL}`}>
+                <Mail className="h-5 w-5" />
+                {SUPPORT_EMAIL}
+              </a>
             </p>
-            <a
-              href={`mailto:${SUPPORT_EMAIL}`}
-              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-copper-600 px-5 py-3 font-semibold text-white hover:bg-copper-700 transition-colors"
-            >
-              <Mail className="h-5 w-5" />
-              {SUPPORT_EMAIL}
-            </a>
           </div>
-        </div>
+        </section>
       </div>
 
       {/* Topics */}
@@ -189,7 +185,7 @@ export default function Support() {
             </p>
             <p className="mt-4 text-charcoal-700 leading-relaxed">
               We aim to reply within two business days. For anything that isn't about the network
-              itself — speaking invitations, partnerships or general enquiries — use our{" "}
+              itself, such as speaking invitations or general enquiries, use our{" "}
               <Link to="/contact" className="text-copper-700 underline font-semibold">
                 contact form
               </Link>

@@ -66,21 +66,30 @@ const ROUTES = [
     out: 'index.html',
     title: 'Christians in Politics Australia | Faith in Public Life',
     description:
-      'Inviting Christians into the public square and connecting them to one another. Download the CiP Network app, come to an event or invite CiP to your church.',
+      'Engaging relationally in public life: a non-partisan network encouraging Christians to love their neighbours through faithful presence. Pick the support you need, come to an event or get the CiP Network app.',
   },
+  {
+    path: '/get-involved',
+    out: 'get-involved/index.html',
+    title: 'Get Involved | Christians in Politics Australia',
+    description:
+      'Pick the support you need: choosing a party, meeting a local branch, working or volunteering in politics, standing for council or exploring pre-selection.',
+  },
+  // The same page at its earlier address, pointing search engines at the new one.
   {
     path: '/start-here',
     out: 'start-here/index.html',
-    title: 'Start Here | Christians in Politics Australia',
+    title: 'Get Involved | Christians in Politics Australia',
     description:
-      'New to faith and politics, already in a party, or want to invite CiP to your church? Start here to find the next step that fits where you are.',
+      'Pick the support you need: choosing a party, meeting a local branch, working or volunteering in politics, standing for council or exploring pre-selection.',
+    canonicalPath: '/get-involved',
   },
   {
     path: '/join',
     out: 'join/index.html',
     title: 'Join a Political Party | Christians in Politics Australia',
     description:
-      'A non-partisan guide for Christians on joining an Australian political party — Labor, Liberal, Nationals, Greens or One Nation — with links to official membership and youth wings.',
+      'A non-partisan guide for Christians on joining an Australian political party, with links to each party’s official membership page and youth wing.',
   },
   {
     path: '/events',
@@ -90,37 +99,30 @@ const ROUTES = [
       'Talks, breakfasts and campus nights where Christians in public life meet, learn and encourage one another. Find upcoming events in the CiP Network app.',
   },
   {
-    path: '/partners',
-    out: 'partners/index.html',
-    title: 'Our Partners & Friends | Christians in Politics Australia',
-    description:
-      'The Australian Christian organisations we partner with and recommend — including Freedom for Faith, the Australian Christian Lobby, Common Grace and Micah Australia.',
-  },
-  {
     path: '/resources',
     out: 'resources/index.html',
     title: 'Resources | Christians in Politics Australia',
     description:
-      'Submissions, guides and talks on faith, politics and public life, including submissions by our partner Freedom for Faith. Free to read and share.',
+      'Clear, impartial guides to how Australia’s Parliament, parties and elections work, from the Parliamentary Education Office, gathered in one place.',
   },
   {
     path: '/about',
     out: 'about/index.html',
     title: 'About Us | Christians in Politics Australia',
     description:
-      'Christians in Politics is a non-partisan movement of Christians from every denomination and party, encouraging faithful participation in Australian political life. Read our vision, mission and values.',
+      'Our vision is a society blessed by the overflow of Christ’s love as Christians are present in public life. Read the vision, mission and values of Christians in Politics.',
   },
   {
     path: '/contact',
     out: 'contact/index.html',
     title: 'Contact Us | Christians in Politics Australia',
     description:
-      'Get in touch with Christians in Politics — ask a question or invite us to speak at your church. We would love to hear from you.',
+      'Get in touch with Christians in Politics: ask a question or invite us to speak at your church. We would love to hear from you.',
   },
   {
     path: '/support',
     out: 'support/index.html',
-    title: 'Support | Christians in Politics Australia',
+    title: 'App Help | Christians in Politics Australia',
     description:
       'Help with the CiP Network app and member portal — signing in, confirmation emails, resetting your password, deleting your account, reporting content and privacy settings.',
   },
@@ -159,7 +161,7 @@ const ROUTES = [
     out: 'donate/index.html',
     title: 'Support Our Work | Christians in Politics Australia',
     description:
-      'Support Christians in Politics. Your giving helps us run events, create resources and equip Christians across Australia to be salt and light in public life.',
+      'Support Christians in Politics. Your giving helps us run events, share resources and support Christians to be faithfully present in public life.',
   },
 ]
 
@@ -226,7 +228,7 @@ function rewriteMeta(html, { title, description, canonical, noindex }) {
 async function metaOnlyFallback() {
   const shell = await readFile(resolve(DIST, 'index.html'), 'utf8')
   for (const route of ROUTES) {
-    const canonical = route.path === '/' ? `${ORIGIN}/` : `${ORIGIN}${route.path}`
+    const canonical = route.path === '/' ? `${ORIGIN}/` : `${ORIGIN}${route.canonicalPath ?? route.path}`
     const html = rewriteMeta(shell, {
       title: route.title,
       description: route.description,
@@ -308,7 +310,7 @@ async function run() {
       await page.waitForSelector('#root > *', { timeout: 15000 })
       await new Promise((r) => setTimeout(r, 500))
 
-      const canonical = route.path === '/' ? `${ORIGIN}/` : `${ORIGIN}${route.path}`
+      const canonical = route.path === '/' ? `${ORIGIN}/` : `${ORIGIN}${route.canonicalPath ?? route.path}`
       await page.evaluate(applyMeta, {
         title: route.title,
         description: route.description,

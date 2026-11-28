@@ -14,17 +14,17 @@ export function LegalPage({
 }) {
   return (
     <div className="bg-white">
-      <div className="relative isolate overflow-hidden bg-charcoal-900 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl lg:mx-0">
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">{title}</h1>
-            <p className="mt-6 text-lg leading-8 text-charcoal-200">{intro}</p>
-            <p className="mt-4 text-sm text-charcoal-400">Last updated {updated}</p>
+      <div className="cip">
+        <section className="page-hero">
+          <div className="wrap">
+            <h1>{title}</h1>
+            <p className="sub">{intro}</p>
+            <p style={{ fontSize: 14.5, color: "#d9c3b8" }}>Last updated {updated}</p>
           </div>
-        </div>
+        </section>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl">{children}</div>
       </div>
     </div>

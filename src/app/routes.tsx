@@ -4,7 +4,6 @@ import Home from "./pages/Home";
 import StartHere from "./pages/StartHere";
 import JoinParty from "./pages/JoinParty";
 import Events from "./pages/Events";
-import Partners from "./pages/Partners";
 import Resources from "./pages/Resources";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -21,10 +20,11 @@ export const router = createBrowserRouter([
     Component: Layout,
     children: [
       { index: true, Component: Home },
+      { path: "get-involved", Component: StartHere },
+      // The page's earlier address.
       { path: "start-here", Component: StartHere },
       { path: "join", Component: JoinParty },
       { path: "events", Component: Events },
-      { path: "partners", Component: Partners },
       { path: "resources", Component: Resources },
       { path: "about", Component: About },
       { path: "contact", Component: Contact },

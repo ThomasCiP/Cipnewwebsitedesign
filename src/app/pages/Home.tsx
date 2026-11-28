@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { Icon } from "../components/cip/Sprite";
-import { AndroidNote, AppStoreBadge, CONTACT_EMAIL, FfFMark, PORTAL_URL } from "../components/cip/site";
+import { AndroidNote, AppStoreBadge, CONTACT_EMAIL, PORTAL_URL, SUPPORT_PATHWAYS, VALUES } from "../components/cip/site";
 
 type HostKind = "church" | "uni" | "other";
 
@@ -11,36 +11,36 @@ const HOST_KIND_LABEL: Record<HostKind, string> = {
   other: "Somewhere else",
 };
 
+// Screens from CiP Network 2.0, made with sample members (no real people).
 const SCREENSHOTS = [
-  { src: "/img/app-values.jpg", alt: "Home feed with a Faith in Action event post, under the values Relational, Celebrating Disagreement, Faithful Not Fearful" },
-  { src: "/img/app-groups.jpg", alt: "Groups for your party, electorate or tradition" },
-  { src: "/img/app-organisations.jpg", alt: "Follow the ministries shaping public life" },
-  { src: "/img/app-host.jpg", alt: "Host gatherings in minutes, with the create event form" },
+  { src: "/img/app-home.jpg", alt: "The Home feed, with posts and a poll from members" },
+  { src: "/img/app-chat.jpg", alt: "A group chat between members planning an evening" },
+  { src: "/img/app-network.jpg", alt: "The Network screen, with invitations, people you may know and your connections" },
+  { src: "/img/app-jobs.jpg", alt: "Jobs posted by organisations in the network" },
 ];
 
 export default function Home() {
   return (
     <div className="cip">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-img" role="img" aria-label="A full church hall listening to a talk titled God, Government and the Gospel" />
+        <div className="hero-img" role="img" aria-label="A full church hall listening to a speaker" />
         <div className="wrap">
           <div className="hero-panel">
             <h1 id="hero-title">
-              Inviting Christians into the <em>public square.</em>
+              Engaging relationally in <em>public life.</em>
             </h1>
-            <p>Bringing Christians together to encourage one another, so that Christ is known in every corner of public life.</p>
+            <p>To see a society blessed by the overflow of Christ’s love.</p>
             <div className="store-row">
+              <Link className="btn btn-primary" to="/get-involved">Pick the support you need</Link>
               <AppStoreBadge />
-              <Link className="btn btn-outline" to="/events">See upcoming events</Link>
             </div>
           </div>
         </div>
-        <span className="photo-credit">God, Government and the Gospel, with Freedom for Faith</span>
       </section>
 
       <div className="quick">
         <div className="wrap">
-          <nav className="quick-grid" aria-label="Ways to get involved">
+          <nav className="quick-grid" aria-label="Ways to take part">
             <Link to="/events">
               <span className="ico" aria-hidden="true"><Icon name="cal" /></span>
               <h2>Come to an event</h2>
@@ -55,8 +55,8 @@ export default function Home() {
             </a>
             <Link to="/resources">
               <span className="ico" aria-hidden="true"><Icon name="book" /></span>
-              <h2>Free resources</h2>
-              <p>Submissions, guides and talks on faith in public life.</p>
+              <h2>Understand how it works</h2>
+              <p>Plain guides to Parliament, parties, elections and having your say.</p>
               <span className="go">Browse resources <span aria-hidden="true">→</span></span>
             </Link>
           </nav>
@@ -67,18 +67,47 @@ export default function Home() {
         <div className="wrap why-grid">
           <div>
             <div className="sec-head">
-              <h2>Growing Christ’s Presence</h2>
-              <p>It can only be done through building relationships, which is why we run events and have a social networking app. Faithful presence in public life is hard to sustain alone, and much easier with friends beside you.</p>
+              <p className="eyebrow">Why Christians should care</p>
+              <h2>Christ calls us to love our neighbour.</h2>
+              <p>This means being relationally present in public life.</p>
             </div>
             <div className="pillars">
-              <div className="pillar"><span className="n" aria-hidden="true"><Icon name="users" /></span><div><h3>Into the public square</h3><p>Encouraging Christians to step into politics, policy and public service, in every party.</p></div></div>
-              <div className="pillar"><span className="n" aria-hidden="true"><Icon name="hand" /></span><div><h3>Into each other’s lives</h3><p>Connecting people for mutual encouragement, prayer and friendship across party lines.</p></div></div>
-              <div className="pillar"><span className="n" aria-hidden="true"><Icon name="light" /></span><div><h3>So Christ’s presence is known</h3><p>Salt and light among everyone who works in public life <span className="nowrap">(Matthew 5:13–16).</span></p></div></div>
+              <div className="pillar"><span className="n" aria-hidden="true"><Icon name="users" /></span><div><h3>Relationally engaged</h3><p>Decisions are made by those who show up.</p></div></div>
+              <div className="pillar"><span className="n" aria-hidden="true"><Icon name="hand" /></span><div><h3>Loving our neighbour</h3><p>Public life is a practical way to serve the common good.</p></div></div>
+              <div className="pillar"><span className="n" aria-hidden="true"><Icon name="light" /></span><div><h3>Faithfully present</h3><p>Showing up with integrity, humility and hope.</p></div></div>
             </div>
           </div>
           <div className="why-img">
             <img src="/img/church.jpg" alt="A man standing alone in the aisle of a large church" width={1200} height={801} />
             <span className="tag">You don’t have to do this alone.</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="band support-band" id="support" aria-labelledby="support-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <p className="eyebrow">Get involved</p>
+            <h2 id="support-title">Pick the support you need.</h2>
+            <p>Wherever you are starting from, the CiP team will help you take your next step. Choose what fits and ask for it in the CiP Network app. A real person replies.</p>
+          </div>
+          <div className="paths">
+            {SUPPORT_PATHWAYS.map((s) => (
+              <div className="path" key={s.title}>
+                <span className="ico" aria-hidden="true"><Icon name={s.icon} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+            <Link className="path path-more" to="/get-involved">
+              <span className="ico" aria-hidden="true"><Icon name="arrow" /></span>
+              <h3>Not sure where you fit?</h3>
+              <p>See every way to get involved, from coming to an event to joining a party.</p>
+            </Link>
+          </div>
+          <div className="paths-foot">
+            <a className="btn btn-primary" href={PORTAL_URL} target="_blank" rel="noopener">Ask for support in CiP Network</a>
+            <span>Membership is free. Requests go to the CiP team, never to the public feed.</span>
           </div>
         </div>
       </section>
@@ -91,7 +120,7 @@ export default function Home() {
               <p className="eyebrow">The CiP Network app</p>
             </div>
             <h2 id="app-title">A community, not a comment section.</h2>
-            <p className="lead">CiP Network is the private member network of Christians in Politics. Find members by state, electorate, profession and tradition, join groups for your context, register for events and ask the CiP team for prayer or mentoring.</p>
+            <p className="lead">CiP Network is the private member network of Christians in Politics. Connect with members, message one to one or in group chats, join groups for your context, register for events, find jobs in public life and ask the CiP team for support with your next step.</p>
             <div className="app-meta">
               <span><Icon name="star" />Free</span>
               <span><Icon name="lock" />You control what your profile shares</span>
@@ -106,30 +135,32 @@ export default function Home() {
           </div>
           <ul className="shots" aria-label="App screenshots" tabIndex={0}>
             {SCREENSHOTS.map((s) => (
-              <li key={s.src}><img src={s.src} alt={s.alt} width={600} height={1298} /></li>
+              <li key={s.src}><img src={s.src} alt={s.alt} width={600} height={1304} loading="lazy" /></li>
             ))}
           </ul>
-          <p className="shots-note">Screenshots from the CiP Network app on the App Store.<span className="swipe-hint"> Swipe to see all four.</span></p>
+          <p className="shots-note">CiP Network on iPhone, shown with sample members.<span className="swipe-hint"> Swipe to see all four.</span></p>
         </div>
       </section>
 
       <HostSection />
 
-      <section className="band commit" id="partners">
-        <div className="wrap commit-grid">
-          <div>
-            <p className="eyebrow">Our non-partisan commitment</p>
-            <h2>Christian first, politics second.</h2>
+      <section className="band commit" id="values" aria-labelledby="values-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <p className="eyebrow">Our values</p>
+            <h2 id="values-title">What holds us together.</h2>
             <p>CiP doesn’t endorse parties, candidates or policies. We welcome Christians from across the political spectrum, and we celebrate the disagreements that come with it.</p>
-            <div className="values"><span>Relational</span><span>Celebrating Disagreement</span><span>Faithful, Not Fearful</span></div>
           </div>
-          <div className="partner-box">
-            <h3>Partner organisations</h3>
-            <a className="partner" href="https://freedomforfaith.org.au/" target="_blank" rel="noopener">
-              <FfFMark />
-              <span className="ptext"><b>Freedom for Faith</b><span>A Christian legal think tank protecting religious freedom in Australia</span></span>
-            </a>
+          <div className="value-grid">
+            {VALUES.map((v) => (
+              <div className="value" key={v.name}>
+                <span className="ico" aria-hidden="true"><Icon name={v.icon} /></span>
+                <h3>{v.name}</h3>
+                <p>{v.text}</p>
+              </div>
+            ))}
           </div>
+          <p className="values-more"><Link className="textlink" to="/about">Read our vision and mission <span aria-hidden="true">→</span></Link></p>
         </div>
       </section>
     </div>

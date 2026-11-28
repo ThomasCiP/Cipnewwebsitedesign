@@ -1,149 +1,91 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { Send, MapPin, Mail, Phone } from "lucide-react";
-import clsx from "clsx";
+import { useState, type FormEvent } from "react";
+import { Link } from "react-router";
+import { CONTACT_EMAIL } from "../components/cip/site";
 
-type ContactFormData = {
-  name: string;
-  email: string;
-  message: string;
-  churchName?: string; // Optional for Invite
-  eventType?: string; // Optional for Invite
-};
-
+// There is no form backend on this site, so sending opens the visitor's email app with the message
+// addressed to CiP and filled in. (The earlier form only pretended to send.)
 export default function Contact() {
-  const [activeTab, setActiveTab] = useState<"general" | "invite">("general");
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ContactFormData>();
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [sentName, setSentName] = useState<string | null>(null);
 
-  const onSubmit = async (data: ContactFormData) => {
-    // Mock submission
-    console.log(data);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsSuccess(true);
-    reset();
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    const f = new FormData(form);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    const body = [`Name: ${get("name")}`, `Email: ${get("email")}`, "", get("msg")].join("\n");
+    const subject = get("topic") || "Enquiry";
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSentName(get("name").split(" ")[0]);
   };
 
   return (
-    <div className="bg-white py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl">Contact Us</h2>
-          <p className="mt-2 text-lg leading-8 text-charcoal-600">
-            We'd love to hear from you. Whether you have a question or want to invite CiP to your church.
-          </p>
+    <div className="cip">
+      <section className="page-hero">
+        <div className="bg" style={{ backgroundImage: "url('/img/church.jpg')", backgroundPosition: "center 40%" }} />
+        <div className="wrap">
+          <h1>Contact us</h1>
+          <p className="sub">Questions, ideas or a word of encouragement: we would love to hear from you. A real person replies, usually within two business days.</p>
         </div>
+      </section>
 
-        <div className="mx-auto mt-16 max-w-xl sm:mt-20">
-            <div className="grid grid-cols-2 gap-4 mb-8">
-                <button
-                    onClick={() => { setActiveTab("general"); setIsSuccess(false); }}
-                    className={clsx(
-                        "py-3 text-sm font-semibold rounded-lg transition-colors",
-                        activeTab === "general" ? "bg-copper-600 text-white shadow-sm" : "bg-charcoal-100 text-charcoal-600 hover:bg-charcoal-200"
-                    )}
-                >
-                    General Enquiry
-                </button>
-                <button
-                    onClick={() => { setActiveTab("invite"); setIsSuccess(false); }}
-                    className={clsx(
-                        "py-3 text-sm font-semibold rounded-lg transition-colors",
-                        activeTab === "invite" ? "bg-copper-600 text-white shadow-sm" : "bg-charcoal-100 text-charcoal-600 hover:bg-charcoal-200"
-                    )}
-                >
-                    Invite CiP to Speak
-                </button>
-            </div>
-
-            {isSuccess ? (
-                <div className="rounded-md bg-green-50 p-4 text-center">
-                    <h3 className="text-sm font-medium text-green-800">Message sent successfully!</h3>
-                    <p className="mt-2 text-sm text-green-700">We'll get back to you shortly.</p>
-                    <button onClick={() => setIsSuccess(false)} className="mt-4 text-sm font-medium text-green-800 underline">Send another message</button>
+      <section className="band" style={{ paddingTop: 48 }}>
+        <div className="wrap two-col">
+          <div style={{ display: "grid", gap: 18 }}>
+            <h2 style={{ fontSize: 26 }}>Send us a message</h2>
+            {sentName === null ? (
+              <form className="form" style={{ borderTop: 0, paddingTop: 0 }} noValidate onSubmit={submit}>
+                <div className="row">
+                  <div className="field"><label htmlFor="cf-name">Your name</label><input id="cf-name" name="name" autoComplete="name" required /></div>
+                  <div className="field"><label htmlFor="cf-email">Email</label><input id="cf-email" name="email" type="email" autoComplete="email" required /></div>
                 </div>
+                <div className="field">
+                  <label htmlFor="cf-topic">What is it about?</label>
+                  <select id="cf-topic" name="topic" defaultValue="General enquiry">
+                    <option>General enquiry</option>
+                    <option>Getting involved</option>
+                    <option>The CiP Network app</option>
+                    <option>Media</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+                <div className="field"><label htmlFor="cf-msg">Your message</label><textarea id="cf-msg" name="msg" style={{ minHeight: 140 }} required /></div>
+                <div className="store-row">
+                  <button className="btn btn-primary" type="submit">Send message</button>
+                  <span className="note">This opens your email app with your message ready to send.</span>
+                </div>
+              </form>
             ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                    <div>
-                        <label htmlFor="name" className="block text-sm font-medium leading-6 text-charcoal-900">Name</label>
-                        <div className="mt-2">
-                            <input
-                                {...register("name", { required: "Name is required" })}
-                                type="text"
-                                className="block w-full rounded-md border-0 py-1.5 text-charcoal-900 shadow-sm ring-1 ring-inset ring-charcoal-300 placeholder:text-charcoal-400 focus:ring-2 focus:ring-inset focus:ring-copper-600 sm:text-sm sm:leading-6"
-                            />
-                            {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
-                        </div>
-                    </div>
-
-                    <div>
-                        <label htmlFor="email" className="block text-sm font-medium leading-6 text-charcoal-900">Email</label>
-                        <div className="mt-2">
-                            <input
-                                {...register("email", { required: "Email is required", pattern: { value: /^\S+@\S+$/i, message: "Invalid email" } })}
-                                type="email"
-                                className="block w-full rounded-md border-0 py-1.5 text-charcoal-900 shadow-sm ring-1 ring-inset ring-charcoal-300 placeholder:text-charcoal-400 focus:ring-2 focus:ring-inset focus:ring-copper-600 sm:text-sm sm:leading-6"
-                            />
-                            {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
-                        </div>
-                    </div>
-
-                    {activeTab === "invite" && (
-                        <>
-                            <div>
-                                <label htmlFor="churchName" className="block text-sm font-medium leading-6 text-charcoal-900">Church / Organisation Name</label>
-                                <div className="mt-2">
-                                    <input
-                                        {...register("churchName", { required: "Organisation name is required" })}
-                                        type="text"
-                                        className="block w-full rounded-md border-0 py-1.5 text-charcoal-900 shadow-sm ring-1 ring-inset ring-charcoal-300 placeholder:text-charcoal-400 focus:ring-2 focus:ring-inset focus:ring-copper-600 sm:text-sm sm:leading-6"
-                                    />
-                                    {errors.churchName && <p className="mt-1 text-sm text-red-600">{errors.churchName.message}</p>}
-                                </div>
-                            </div>
-                            <div>
-                                <label htmlFor="eventType" className="block text-sm font-medium leading-6 text-charcoal-900">Event Type (e.g., Sunday Service, Workshop)</label>
-                                <div className="mt-2">
-                                    <input
-                                        {...register("eventType")}
-                                        type="text"
-                                        className="block w-full rounded-md border-0 py-1.5 text-charcoal-900 shadow-sm ring-1 ring-inset ring-charcoal-300 placeholder:text-charcoal-400 focus:ring-2 focus:ring-inset focus:ring-copper-600 sm:text-sm sm:leading-6"
-                                    />
-                                </div>
-                            </div>
-                        </>
-                    )}
-
-                    <div>
-                        <label htmlFor="message" className="block text-sm font-medium leading-6 text-charcoal-900">Message</label>
-                        <div className="mt-2">
-                            <textarea
-                                {...register("message", { required: "Message is required" })}
-                                rows={4}
-                                className="block w-full rounded-md border-0 py-1.5 text-charcoal-900 shadow-sm ring-1 ring-inset ring-charcoal-300 placeholder:text-charcoal-400 focus:ring-2 focus:ring-inset focus:ring-copper-600 sm:text-sm sm:leading-6"
-                            />
-                            {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message.message}</p>}
-                        </div>
-                    </div>
-
-                    <div>
-                        <button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className="flex w-full justify-center rounded-md bg-copper-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-copper-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-600 disabled:opacity-50 disabled:cursor-not-allowed items-center gap-2"
-                        >
-                            {isSubmitting ? "Sending..." : "Send Message"} <Send className="h-4 w-4" />
-                        </button>
-                    </div>
-                </form>
+              <div className="form-done" role="status">
+                <b>{sentName ? `Thanks, ${sentName}.` : "Thanks."}</b> Your email app should now have your message ready to send to us. If it didn’t open, email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </div>
             )}
+          </div>
 
-            <div className="mt-16 flex justify-center gap-8 text-charcoal-500 text-sm">
-                <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Sydney, Australia</div>
-                <div className="flex items-center gap-2"><Mail className="h-4 w-4" /> hello@cip.org.au</div>
+          <div style={{ display: "grid", gap: 16 }}>
+            <div className="notice" style={{ background: "var(--paper-warm)", borderColor: "var(--line)" }}>
+              <b>Email</b>
+              <p><a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--copper-dark)", fontWeight: 600 }}>{CONTACT_EMAIL}</a></p>
             </div>
+            <div className="notice" style={{ background: "var(--paper-warm)", borderColor: "var(--line)" }}>
+              <b>Want CiP at your church or campus?</b>
+              <p>Tell us about your group and we’ll agree a date and a topic together.</p>
+              <p style={{ marginTop: 6 }}><a className="textlink" href="/#invite-church">Invite CiP <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div className="notice" style={{ background: "var(--paper-warm)", borderColor: "var(--line)" }}>
+              <b>Looking for support with a next step?</b>
+              <p>Choosing a party, meeting a branch, or working or volunteering in politics.</p>
+              <p style={{ marginTop: 6 }}><Link className="textlink" to="/get-involved">Pick the support you need <span aria-hidden="true">→</span></Link></p>
+            </div>
+            <div className="notice" style={{ background: "var(--paper-warm)", borderColor: "var(--line)" }}>
+              <b>Help with the app</b>
+              <p>Signing in, passwords, deleting your account and reporting.</p>
+              <p style={{ marginTop: 6 }}><Link className="textlink" to="/support">App help <span aria-hidden="true">→</span></Link></p>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

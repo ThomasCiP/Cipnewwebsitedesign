@@ -1,143 +1,104 @@
-import { ExternalLink, AlertTriangle } from "lucide-react";
-
-type YouthWing = {
-  name: string;
-  link: string;
-  age: string;
-};
+import { Link } from "react-router";
+import { Icon } from "../components/cip/Sprite";
 
 type Party = {
   name: string;
-  description: string;
   link: string;
-  color: string;
-  youthWing?: YouthWing;
+  youth?: { name: string; link: string; age: string };
 };
 
-const parties: Party[] = [
+// Listed alphabetically, with each party's own joining page. CiP writes nothing about what a party stands
+// for: that is for each party to say, and for each Christian to weigh.
+const PARTIES: Party[] = [
+  {
+    name: "Greens",
+    link: "https://greens.org.au/join",
+    youth: { name: "Australian Young Greens", link: "https://greens.org.au/young-greens", age: "under 30" },
+  },
   {
     name: "Labor",
-    description: "Redistributing political and economic power so people can participate meaningfully in shaping institutions that affect their lives",
     link: "https://www.alp.org.au/join",
-    color: "border-red-500",
-    youthWing: {
-      name: "Australian Young Labor",
-      link: "https://www.alp.org.au/get-involved/young-labor",
-      age: "14-26"
-    }
+    youth: { name: "Australian Young Labor", link: "https://www.alp.org.au/get-involved/young-labor", age: "14 to 26" },
   },
   {
     name: "Liberal",
-    description: "Belief in individual freedom and free enterprise.",
     link: "https://www.liberal.org.au/join",
-    color: "border-blue-500",
-    youthWing: {
-      name: "Young Liberals",
-      link: "https://www.youngliberal.org.au/",
-      age: "16-30"
-    }
+    youth: { name: "Young Liberals", link: "https://www.youngliberal.org.au/", age: "16 to 30" },
   },
   {
     name: "Nationals",
-    description: "Representing regional Australia.",
     link: "https://nationals.org.au/join/",
-    color: "border-green-700",
-    youthWing: {
-      name: "Young Nationals",
-      link: "https://nationals.org.au/young-nationals/",
-      age: "Under 35"
-    }
-  },
-  {
-    name: "Greens",
-    description: "Focus on ecological sustainability and social justice.",
-    link: "https://greens.org.au/join",
-    color: "border-green-500",
-    youthWing: {
-      name: "Australian Young Greens",
-      link: "https://greens.org.au/young-greens",
-      age: "Under 30"
-    }
+    youth: { name: "Young Nationals", link: "https://nationals.org.au/young-nationals/", age: "under 35" },
   },
   {
     name: "One Nation",
-    description: "Focus on Australian sovereignty and values.",
     link: "https://www.onenation.org.au/join",
-    color: "border-orange-500",
   },
 ];
 
+const PEO_PARTIES = "https://peo.gov.au/understand-our-parliament/parliament-and-its-people/people-in-parliament/political-parties";
+
 export default function JoinParty() {
   return (
-    <div className="bg-white py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl">
-            Join a Political Party
-          </h1>
-          <p className="mt-4 text-lg leading-8 text-charcoal-600">
-            One of the most effective ways to be salt and light is to be present where decisions are made. We encourage Christians to join the party that best aligns with their convictions.
-          </p>
+    <div className="cip">
+      <section className="page-hero">
+        <div className="bg" style={{ backgroundImage: "url('/img/church.jpg')", backgroundPosition: "center 40%" }} />
+        <div className="wrap">
+          <h1>Join a political party</h1>
+          <p className="sub">Decisions are made by those who show up. Joining a party is one of the most practical ways to be present where they are made.</p>
         </div>
+      </section>
 
-        <div className="mx-auto mt-10 max-w-3xl rounded-lg bg-gold-50 p-6 ring-1 ring-gold-200">
-            <div className="flex gap-4">
-                <AlertTriangle className="h-6 w-6 text-gold-600 flex-shrink-0" />
-                <div>
-                    <h3 className="text-sm font-semibold text-gold-800">Non-Partisan Disclaimer</h3>
-                    <p className="mt-2 text-sm text-gold-700">
-                        Christians in Politics does not endorse any specific party. We list major parties here to help you find the official joining pages. We believe Christians can faithfully serve in all of these parties.
-                    </p>
-                </div>
-            </div>
-        </div>
+      <section className="band" style={{ paddingTop: 48 }}>
+        <div className="wrap" style={{ display: "grid", gap: 28 }}>
+          <div className="notice">
+            <b>CiP does not endorse any party.</b>
+            <p>The parties below are listed alphabetically, each with its own official joining page, to help you find them. We believe Christians can serve faithfully in any of them, and we encourage you to join the one that best fits your convictions.</p>
+          </div>
 
-        <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-6 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-          {parties.map((party) => (
-            <div
-              key={party.name}
-              className={`flex flex-col justify-between rounded-2xl bg-white p-8 shadow-sm ring-1 ring-charcoal-200 transition-all hover:shadow-md border-t-4 ${party.color}`}
-            >
-              <div>
-                <h3 className="text-2xl font-bold text-charcoal-900">{party.name}</h3>
-                <p className="mt-4 text-base leading-7 text-charcoal-600">
-                  {party.description}
-                </p>
-                <div className="mt-6 border-t border-charcoal-100 pt-6">
-                    <h4 className="text-sm font-semibold text-charcoal-900">What to expect</h4>
-                    <p className="mt-2 text-sm text-charcoal-500">
-                        Monthly branch meetings, policy discussions, and opportunities to select candidates.
-                    </p>
-                </div>
-                {party.youthWing && (
-                    <div className="mt-6 border-t border-charcoal-100 pt-6">
-                        <h4 className="text-sm font-semibold text-charcoal-900">Under 30?</h4>
-                        <p className="mt-2 text-sm text-charcoal-500">
-                            Join {party.youthWing.name}.
-                        </p>
-                        <a
-                            href={party.youthWing.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-3 inline-flex items-center text-sm font-medium text-copper-600 hover:text-copper-500"
-                        >
-                            Visit youth site <ExternalLink className="ml-1 h-3 w-3" />
-                        </a>
-                    </div>
+          <div className="cards3">
+            {PARTIES.map((p) => (
+              <article className="party" key={p.name}>
+                <h3>{p.name}</h3>
+                {p.youth ? (
+                  <p className="youth">
+                    Younger? <a href={p.youth.link} target="_blank" rel="noopener">{p.youth.name}</a> ({p.youth.age}).
+                  </p>
+                ) : (
+                  <p className="youth">Ask your local branch about groups for younger members.</p>
                 )}
-              </div>
-              <a
-                href={party.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 flex w-full items-center justify-center gap-2 rounded-md bg-charcoal-900 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-charcoal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal-600"
-              >
-                Join on official site <ExternalLink className="h-4 w-4" />
-              </a>
+                <a className="btn btn-outline" href={p.link} target="_blank" rel="noopener">
+                  Join on the official site <Icon name="ext" /><span className="sr-only"> for {p.name} (opens in a new tab)</span>
+                </a>
+              </article>
+            ))}
+            <article className="party" style={{ background: "var(--paper-warm)" }}>
+              <h3>Another party, or none yet?</h3>
+              <p className="youth">
+                There are many more registered parties, and independents too. The Parliamentary Education Office explains{" "}
+                <a href={PEO_PARTIES} target="_blank" rel="noopener">what political parties are and how they work</a>.
+              </p>
+            </article>
+          </div>
+
+          <div className="two-col" style={{ marginTop: 20 }}>
+            <div>
+              <h2 style={{ fontSize: 26, marginBottom: 12 }}>What to expect</h2>
+              <ul className="ticks">
+                <li><Icon name="check" /><span>A local branch that meets regularly, usually monthly.</span></li>
+                <li><Icon name="check" /><span>Discussion of policy, and a say in what your branch puts forward.</span></li>
+                <li><Icon name="check" /><span>A vote in choosing candidates, once you have been a member for a time.</span></li>
+                <li><Icon name="check" /><span>People who are glad you came. Most branches are small and welcome new members.</span></li>
+              </ul>
             </div>
-          ))}
+            <div className="notice" style={{ background: "var(--copper-tint)", borderColor: "var(--line)" }}>
+              <b>Would you like help choosing, or an introduction?</b>
+              <p>The CiP team can help you explore the parties, or introduce you to members of a branch near you.</p>
+              <p style={{ marginTop: 8 }}><Link className="textlink" to="/get-involved">Pick the support you need <span aria-hidden="true">→</span></Link></p>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
