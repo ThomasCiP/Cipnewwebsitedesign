@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { Icon } from "./Sprite";
 
-export const APP_STORE_URL = "https://apps.apple.com/au/app/cip-network/id6794986936";
+// The app's own address on the App Store (the listing is named "Christians in Politics").
+export const APP_STORE_URL = "https://apps.apple.com/au/app/christians-in-politics/id6794986936";
 // The member network's web app. Android users go here until the Play Store app is live.
 export const PORTAL_URL = "https://network.christiansinpolitics.com/";
 export const CONTACT_EMAIL = "contact@christiansinpolitics.com";
@@ -68,13 +69,23 @@ export const SUPPORT_PATHWAYS = [
 
 export function AppStoreBadge({ onDark = false }: { onDark?: boolean }) {
   return (
-    <a className={onDark ? "store on-dark" : "store"} href={APP_STORE_URL} target="_blank" rel="noopener">
+    <a className={onDark ? "store on-dark" : "store"} href={APP_STORE_URL} rel="noopener">
       <Icon name="apple" />
       <span>
         <small>Download on the</small>App Store
       </span>
     </a>
   );
+}
+
+// "Get the app" opens the App Store. An Android phone goes to the app section of the home page instead,
+// which points to the web app. The first render is always the App Store link, so the prerendered page matches.
+function useGetAppHref() {
+  const [href, setHref] = useState(APP_STORE_URL);
+  useEffect(() => {
+    if (/Android/i.test(navigator.userAgent)) setHref("/#app");
+  }, []);
+  return href;
 }
 
 export function AndroidNote({ className }: { className?: string }) {
@@ -105,6 +116,7 @@ export function SiteHeader() {
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
   const location = useLocation();
+  const getAppHref = useGetAppHref();
 
   // Close the mobile menu whenever the page or section changes.
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
@@ -139,7 +151,7 @@ export function SiteHeader() {
               <Icon name="user" />
               Log in
             </a>
-            <a className="btn btn-primary" href="/#app">
+            <a className="btn btn-primary" href={getAppHref} rel="noopener">
               Get the app
             </a>
           </div>
@@ -163,7 +175,7 @@ export function SiteHeader() {
           onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
         >
           <NavItems />
-          <a href="/#app">Get the app</a>
+          <a href={getAppHref} rel="noopener">Get the app</a>
         </nav>
       </header>
     </div>

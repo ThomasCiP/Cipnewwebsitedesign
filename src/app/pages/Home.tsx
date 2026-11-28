@@ -188,7 +188,8 @@ function HostSection() {
   useEffect(() => {
     const m = window.location.hash.match(/^#invite-(church|uni)$/);
     if (m) {
-      document.getElementById("host")?.scrollIntoView();
+      // Not a smooth scroll: the browser drops one that starts while the page is still loading.
+      document.getElementById("host")?.scrollIntoView({ behavior: "instant" });
       open(m[1] as HostKind);
     }
   }, []);
