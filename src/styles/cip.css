@@ -408,3 +408,9 @@ html { scroll-behavior: auto; }
 .cip .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cip .tabs .chip-btn { border-radius: 6px; text-align: center; }
 .cip .res .top .mark { font: 800 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--copper-deep); }
+
+/* Forms that send to the CiP team */
+.cip .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cip .form-problem { color: #b3261e; font-size: 15.5px; font-weight: 600; }
+.cip .form .note a { color: var(--copper-dark); }
+.cip .btn:disabled { opacity: .6; cursor: default; }

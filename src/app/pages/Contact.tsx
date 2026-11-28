@@ -1,21 +1,35 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { CONTACT_EMAIL } from "../components/cip/site";
+import { sendEnquiry } from "../lib/enquiries";
 
-// There is no form backend on this site, so sending opens the visitor's email app with the message
-// addressed to CiP and filled in. (The earlier form only pretended to send.)
+// Sending saves the message for the CiP team (who are emailed about it). If the server cannot be reached,
+// the visitor's own email app opens with the message filled in, so nothing is lost.
 export default function Contact() {
   const [sentName, setSentName] = useState<string | null>(null);
+  const [viaEmailApp, setViaEmailApp] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [problem, setProblem] = useState("");
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || sending) return;
     const f = new FormData(form);
     const get = (k: string) => String(f.get(k) ?? "").trim();
-    const body = [`Name: ${get("name")}`, `Email: ${get("email")}`, "", get("msg")].join("\n");
-    const subject = get("topic") || "Enquiry";
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const topic = get("topic") || "General enquiry";
+    setSending(true);
+    setProblem("");
+    const result = await sendEnquiry({
+      source: "contact_page", type: topic, name: get("name"), email: get("email"), message: get("msg"), website: get("website"),
+    });
+    setSending(false);
+    if (result.status === "refused") { setProblem(result.message); return; }
+    if (result.status === "unreachable") {
+      const body = [`Name: ${get("name")}`, `Email: ${get("email")}`, "", get("msg")].join("\n");
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(body)}`;
+      setViaEmailApp(true);
+    }
     setSentName(get("name").split(" ")[0]);
   };
 
@@ -50,15 +64,24 @@ export default function Contact() {
                   </select>
                 </div>
                 <div className="field"><label htmlFor="cf-msg">Your message</label><textarea id="cf-msg" name="msg" style={{ minHeight: 140 }} required /></div>
+                <div className="hp" aria-hidden="true">
+                  <label htmlFor="cf-website">Leave this empty</label>
+                  <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" />
+                </div>
+                {problem && <p className="form-problem" role="alert">{problem}</p>}
                 <div className="store-row">
-                  <button className="btn btn-primary" type="submit">Send message</button>
-                  <span className="note">This opens your email app with your message ready to send.</span>
+                  <button className="btn btn-primary" type="submit" disabled={sending}>{sending ? "Sending…" : "Send message"}</button>
+                  <span className="note">We keep your name, email and message so we can reply. <Link to="/privacy">Privacy Policy</Link></span>
                 </div>
               </form>
+            ) : viaEmailApp ? (
+              <div className="form-done" role="status">
+                <b>{sentName ? `Thanks, ${sentName}.` : "Thanks."}</b> We couldn’t send that from here, so your email app should now have your message ready to send to us. If it didn’t open, email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </div>
             ) : (
               <div className="form-done" role="status">
-                <b>{sentName ? `Thanks, ${sentName}.` : "Thanks."}</b> Your email app should now have your message ready to send to us. If it didn’t open, email{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                <b>{sentName ? `Thanks, ${sentName}.` : "Thanks."}</b> Your message has reached us. A real person will reply, usually within two business days.
               </div>
             )}
           </div>

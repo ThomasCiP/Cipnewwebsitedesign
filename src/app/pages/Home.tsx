@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { Icon } from "../components/cip/Sprite";
 import { AndroidNote, AppStoreBadge, CONTACT_EMAIL, PORTAL_URL, SUPPORT_PATHWAYS, VALUES } from "../components/cip/site";
+import { sendEnquiry } from "../lib/enquiries";
 
 type HostKind = "church" | "uni" | "other";
 
@@ -167,11 +168,14 @@ export default function Home() {
   );
 }
 
-// "Invite CiP" request form. There is no form backend on this site, so sending
-// opens the visitor's email app with the request addressed to CiP and filled in.
+// "Invite CiP" request form. Sending saves the request for the CiP team (who are emailed about it). If the
+// server cannot be reached, the visitor's own email app opens with the request filled in instead.
 function HostSection() {
   const [kind, setKind] = useState<HostKind | null>(null);
   const [sentName, setSentName] = useState<string | null>(null);
+  const [viaEmailApp, setViaEmailApp] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [problem, setProblem] = useState("");
   const nameInput = useRef<HTMLInputElement>(null);
   const done = useRef<HTMLDivElement>(null);
 
@@ -197,25 +201,36 @@ function HostSection() {
     if (sentName !== null) done.current?.focus();
   }, [sentName]);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || sending) return;
     const f = new FormData(form);
     const get = (k: string) => String(f.get(k) ?? "").trim();
     const type = get("type") as HostKind;
-    const body = [
-      `Name: ${get("name")}`,
-      `Email: ${get("email")}`,
-      `Where: ${HOST_KIND_LABEL[type]}`,
-      `Church or group: ${get("org")}`,
-      `Suburb and state: ${get("place")}`,
-      `Preferred month: ${get("when") || "Not specified"}`,
-      "",
-      get("msg"),
-    ].join("\n");
-    const subject = `Event request: ${get("org")}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSending(true);
+    setProblem("");
+    const result = await sendEnquiry({
+      source: "home_host", type: HOST_KIND_LABEL[type], name: get("name"), email: get("email"), message: get("msg"),
+      organisation: get("org"), location: get("place"), when: get("when"), website: get("website"),
+    });
+    setSending(false);
+    if (result.status === "refused") { setProblem(result.message); return; }
+    if (result.status === "unreachable") {
+      const body = [
+        `Name: ${get("name")}`,
+        `Email: ${get("email")}`,
+        `Where: ${HOST_KIND_LABEL[type]}`,
+        `Church or group: ${get("org")}`,
+        `Suburb and state: ${get("place")}`,
+        `Preferred month: ${get("when") || "Not specified"}`,
+        "",
+        get("msg"),
+      ].join("\n");
+      const subject = `Event request: ${get("org")}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setViaEmailApp(true);
+    }
     setSentName(get("name").split(" ")[0]);
   };
 
@@ -266,16 +281,28 @@ function HostSection() {
                   <div className="field"><label htmlFor="hf-when">Preferred month</label><input id="hf-when" name="when" placeholder="e.g. March 2027" /></div>
                 </div>
                 <div className="field"><label htmlFor="hf-msg">Anything else we should know? (optional)</label><textarea id="hf-msg" name="msg" /></div>
+                <div className="hp" aria-hidden="true">
+                  <label htmlFor="hf-website">Leave this empty</label>
+                  <input id="hf-website" name="website" tabIndex={-1} autoComplete="off" />
+                </div>
+                {problem && <p className="form-problem" role="alert">{problem}</p>}
                 <div className="store-row">
-                  <button className="btn btn-primary" type="submit">Send request</button>
-                  <span className="note">This opens your email app with your request ready to send.</span>
+                  <button className="btn btn-primary" type="submit" disabled={sending}>{sending ? "Sending…" : "Send request"}</button>
+                  <span className="note">We keep these details so we can reply. <Link to="/privacy">Privacy Policy</Link></span>
                 </div>
               </form>
             )}
             {sentName !== null && (
               <div className="form-done" id="host-done" tabIndex={-1} role="status" ref={done}>
-                <b>{sentName ? `Thanks, ${sentName}.` : "Thanks."}</b> Your email app should now have your request ready to send to us. If it didn’t open, email{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we’ll reply within two business days.
+                <b>{sentName ? `Thanks, ${sentName}.` : "Thanks."}</b>{" "}
+                {viaEmailApp ? (
+                  <>
+                    We couldn’t send that from here, so your email app should now have your request ready to send to us. If it didn’t open, email{" "}
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                  </>
+                ) : (
+                  <>Your request has reached us. We’ll reply within two business days to agree a date and a topic.</>
+                )}
               </div>
             )}
           </div>
